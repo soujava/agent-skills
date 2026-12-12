@@ -74,13 +74,18 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+/// Generated from the capability spec in [checkout] — do not edit.
+/// Marks the boundary method or test that realizes the given requirement statements.
 @Documented
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface CheckoutRequirement {
 
+    /// One constant per statement id in the spec's `## Requirements`.
     enum Rn {
+        /// When a cart with at least one item is submitted, the BC shall create and confirm an order.
         R1_1("R1.1", "When a cart with at least one item is submitted, the BC shall create and confirm an order."),
+        /// If the cart is empty, then the BC shall reject the request.
         R1_2("R1.2", "If the cart is empty, then the BC shall reject the request.");
 
         private final String id;
